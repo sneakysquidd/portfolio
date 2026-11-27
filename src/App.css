@@ -1,5 +1,6 @@
 .L-move {
   --blue: #2a47a3;
+  --accent: var(--blue);
   --white: #f2f5ff;
   --paper: #f3f5f9;
   --ink: #141b2b;
@@ -47,7 +48,7 @@
 }
 
 .mv-label {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .mv-summary {
@@ -66,7 +67,7 @@
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--blue);
+  color: var(--accent);
   padding-bottom: 8px;
   border-bottom: 2px solid var(--ink);
 }
@@ -95,6 +96,24 @@
 
 .L-move .rs-body { order: 1; }
 .L-move .rs-title { font-weight: 500; font-size: 1.15rem; }
+.L-move .rs-title-link {
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.L-move .rs-title-link:hover {
+  color: var(--accent);
+}
+.L-move .rs-link {
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  transition: text-decoration-color 0.15s ease;
+}
+.L-move .rs-link:hover {
+  text-decoration-color: var(--accent);
+}
 .L-move .rs-meta { font-family: var(--f-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); }
 .L-move .rs-points { margin-top: 8px; padding-left: 1.1em; }
 .L-move .rs-desc { margin-top: 6px; }
@@ -332,16 +351,12 @@
 
 .L-move.is-halloween {
   --blue: #17110d;
+  --accent: #c4520c;
   --white: #fff0dc;
   --paper: #f7f1e9;
   --ink: #1f150f;
   --ink-2: #6e5b4c;
   --rule: #e6dacb;
-}
-
-.is-halloween .mv-label,
-.is-halloween .rs-h {
-  color: #c4520c;
 }
 
 .L-wound.is-halloween .mv-left {
@@ -354,16 +369,12 @@
 /* The blue ink turns to rust and the paper warms, like an old almanac. */
 .L-move.is-thanksgiving {
   --blue: #7a3412;
+  --accent: #a8441a;
   --white: #fbf0dc;
   --paper: #f4ead6;
   --ink: #2b1d12;
   --ink-2: #7a634d;
   --rule: #e2d3b9;
-}
-
-.is-thanksgiving .mv-label,
-.is-thanksgiving .rs-h {
-  color: #a8441a;
 }
 
 .L-wound.is-thanksgiving .mv-left {
@@ -376,16 +387,12 @@
 /* A deep pine plate on cream paper, with cranberry headings and silver gears. */
 .L-move.is-christmas {
   --blue: #173a2a;
+  --accent: #b3262e;
   --white: #f8f1e1;
   --paper: #f6f2e8;
   --ink: #17211b;
   --ink-2: #5d6b60;
   --rule: #dfe2d4;
-}
-
-.is-christmas .mv-label,
-.is-christmas .rs-h {
-  color: #b3262e;
 }
 
 .L-wound.is-christmas .mv-left {

@@ -16,7 +16,7 @@ import {
   NAME_HUES,
   seasonFor,
 } from './components/seasonal/seasons'
-import { profile } from './content/resume'
+import { profile, shortUrl } from './content/resume'
 import './App.css'
 
 // Which holiday's toggle sits in the left panel, by today's date:
@@ -77,9 +77,6 @@ function usePortraitBox(panelRef, bodyRef, portraitRef) {
   }, [panelRef, bodyRef, portraitRef])
 }
 
-// Display just the domain, e.g. linkedin.com
-const short = (href) => new URL(href).hostname.replace(/^www\./, '')
-
 // Details and contact as one list. A single profile link gets its own labelled row;
 // several share an "Elsewhere" row.
 function Meta() {
@@ -90,7 +87,7 @@ function Meta() {
       <div><dt>Based in</dt><dd>{profile.location}</dd></div>
       <div><dt>Email</dt><dd><span className="wd-email">{profile.email}</span></dd></div>
       {links.length === 1 ? (
-        <div><dt>{links[0].label}</dt><dd><a href={links[0].href} target="_blank" rel="noreferrer">{short(links[0].href)} ↗</a></dd></div>
+        <div><dt>{links[0].label}</dt><dd><a href={links[0].href} target="_blank" rel="noreferrer">{shortUrl(links[0].href)} ↗</a></dd></div>
       ) : links.length > 1 ? (
         <div>
           <dt>Elsewhere</dt>

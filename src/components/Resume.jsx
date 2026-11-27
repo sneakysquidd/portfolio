@@ -1,13 +1,49 @@
-import { certifications, education, experience, orgLine, skills } from '../content/resume'
+import { certifications, education, experience, orgLine, projects, shortUrl, skills } from '../content/resume'
 
 /*
   One semantic résumé, styled entirely by the layout that wraps it.
   Class hooks: rs, rs-section, rs-h, rs-list, rs-entry, rs-when, rs-body,
-  rs-title, rs-meta, rs-points, rs-desc, rs-tags.
+  rs-title, rs-title-link, rs-meta, rs-points, rs-desc, rs-tags, rs-link.
 */
 export default function Resume({ className = '' }) {
   return (
     <div className={`rs ${className}`.trim()}>
+      {projects.length > 0 && (
+        <section className="rs-section rs-projects">
+          <h2 className="rs-h">Projects</h2>
+          <ol className="rs-list">
+            {projects.map((p) => (
+              <li key={p.name} className="rs-entry">
+                {(p.href || p.when) && (
+                  <div className="rs-when">
+                    {p.href ? (
+                      <a className="rs-link" href={p.href} target="_blank" rel="noreferrer">
+                        {shortUrl(p.href)} ↗
+                      </a>
+                    ) : (
+                      p.when
+                    )}
+                  </div>
+                )}
+                <div className="rs-body">
+                  <h3 className="rs-title">
+                    {p.href ? (
+                      <a className="rs-title-link" href={p.href} target="_blank" rel="noreferrer">
+                        {p.name}
+                      </a>
+                    ) : (
+                      p.name
+                    )}
+                  </h3>
+                  {p.meta && <p className="rs-meta">{p.meta}</p>}
+                  {p.description && <p className="rs-desc">{p.description}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <section className="rs-section rs-experience">
         <h2 className="rs-h">Experience</h2>
         <ol className="rs-list">

@@ -16,6 +16,17 @@ export const profile = {
   ],
 }
 
+// Independent work and side projects. `href` and `meta` are optional.
+export const projects = [
+  {
+    name: 'ClutchBook',
+    href: 'https://clutchbook.app',
+    meta: 'iOS App · Independent',
+    description:
+      'Your car’s service records, receipts, and maintenance reminders in one app that tells you what’s due next.',
+  },
+]
+
 // Dates are "Mon YYYY"; `end: 'Now'` for a current role. `place` is optional.
 export const experience = [
   {
@@ -81,3 +92,6 @@ export const certifications = [
 
 // "Org · Place", leaving out whichever is missing.
 export const orgLine = (e) => [e.org ?? e.school, e.place].filter(Boolean).join(' · ')
+
+// Display just the domain, e.g. clutchbook.app
+export const shortUrl = (href) => new URL(href).hostname.replace(/^www\./, '')
