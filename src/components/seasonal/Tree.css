@@ -15,7 +15,9 @@
   transition: transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1);
 }
 
-.tree:hover { transform: rotate(-8deg) scale(1.06); }
+@media (hover: hover) and (pointer: fine) {
+  .tree:hover { transform: rotate(-8deg) scale(1.06); }
+}
 .tree:active { transform: rotate(4deg) scale(0.96); }
 
 .tree:focus-visible {
@@ -53,8 +55,10 @@
 }
 
 /* Hovering the unlit tree half-lights the star, hinting at the click. */
-.tree:not([aria-pressed='true']):hover .tr-star {
-  fill: color-mix(in srgb, var(--tr-gold) 45%, transparent);
+@media (hover: hover) and (pointer: fine) {
+  .tree:not([aria-pressed='true']):hover .tr-star {
+    fill: color-mix(in srgb, var(--tr-gold) 45%, transparent);
+  }
 }
 
 .tree[aria-pressed='true'] .tr-bulb {

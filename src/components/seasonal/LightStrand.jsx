@@ -18,11 +18,19 @@ export default function LightStrand({ scrollFactor = 0.3 }) {
   const box = useRef(null)
   const [n, setN] = useState(0)
 
-  // As many swags as fit the plate's width at about their natural size.
+  // As many swags as fit the plate's width at about their natural size, scaling down
+  // when the plate's top padding is tight (e.g. mobile) so the bulbs clear the name.
   useEffect(() => {
     const el = box.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => setN(Math.max(3, Math.round(e.contentRect.width / SWAG))))
+    const ro = new ResizeObserver(([e]) => {
+      const w = e.contentRect.width
+      const padTop = el.parentElement ? parseFloat(getComputedStyle(el.parentElement).paddingTop) || 0 : 0
+      const count = padTop > 0 && padTop < H
+        ? Math.ceil(w / ((padTop * SWAG) / H))
+        : Math.round(w / SWAG)
+      setN(Math.max(3, count))
+    })
     ro.observe(el)
     return () => ro.disconnect()
   }, [])

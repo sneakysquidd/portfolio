@@ -17,10 +17,13 @@
 }
 
 /* Hovering the folded turkey starts to fan the tail, hinting at the click. */
-.turkey:hover { --fan: 0.35; }
+@media (hover: hover) and (pointer: fine) {
+  .turkey:hover {
+    --fan: 0.35;
+    transform: rotate(-8deg) scale(1.06);
+  }
+}
 .turkey[aria-pressed='true'] { --fan: 1; }
-
-.turkey:hover { transform: rotate(-8deg) scale(1.06); }
 .turkey:active { transform: rotate(4deg) scale(0.96); }
 
 .turkey:focus-visible {

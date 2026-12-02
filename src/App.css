@@ -400,8 +400,3 @@
   --gear-accent: #ff6b74;
   --gear-jewel: #5fd08a;
 }
-
-/* Room for the light strand above the name. */
-.L-wound.is-christmas .wd-left {
-  padding-top: max(clamp(24px, 4vw, 56px), 50px);
-}
